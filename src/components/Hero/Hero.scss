@@ -1,0 +1,62 @@
+@use '../../styles/variables' as *;
+
+.hero {
+  .hero__picture {
+    width: 100%;
+
+    .hero__image {
+      width: 100%;
+      margin-bottom: $size-300;
+
+      @media (min-width: $breakpoint-tablet) {
+        height: calc(300 / 16 * 1rem);
+        object-fit: cover;
+      }
+
+      @media (min-width: $breakpoint-desktop) {
+        height: auto;
+        object-fit: unset;
+      }
+    }
+  }
+
+  .hero__article-container {
+    @media (min-width: $breakpoint-desktop) {
+      display: flex;
+    }
+
+    .hero__title {
+      color: $navy-950;
+      margin-bottom: $size-300;
+
+      @media (min-width: $breakpoint-desktop) {
+        font-size: $size-700;
+        line-height: $size-700;
+        flex: 1;
+      }
+    }
+
+    .hero__teaser {
+      @media (min-width: $breakpoint-desktop) {
+        flex: 1;
+      }
+
+      .hero__teaser-text {
+        margin-bottom: $size-300;
+      }
+
+      .hero__button {
+        border: none;
+        background-color: $red-500;
+        padding: $size-150 $size-400;
+        cursor: pointer;
+        transition: background-color 0.2s ease-in-out, color 0.2s ease-in-out;
+
+        &:hover, &:focus-visible {
+          background-color: $navy-950;
+          color: $white;
+        }
+      }
+    }
+  }
+}
