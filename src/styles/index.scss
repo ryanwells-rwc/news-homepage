@@ -33,6 +33,15 @@ input, button, textarea, select {
   display: grid;
   place-items: center;
   padding: $size-350 $size-200 $size-1000 $size-200;
+
+  @media (min-width: $breakpoint-tablet) {
+    padding-left: $size-1000;
+    padding-right: $size-1000;
+  }
+
+  @media (min-width: $breakpoint-desktop) {
+    padding: calc(89 / 16 * 1rem) calc(164 / 16 * 1rem) calc(126 / 16 * 1rem);
+  }
 }
 
 .text-preset-1 {

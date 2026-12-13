@@ -1,0 +1,33 @@
+import './Header.scss'
+import iconLogo from '../../assets/icons/logo.svg'
+import iconMenu from '../../assets/icons/icon-menu.svg'
+import iconMenuClose from '../../assets/icons/icon-menu-close.svg'
+import {useState} from "react";
+
+const Header = () => {
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+
+  return (<header className="header">
+    <a href="/" className="header__logo">
+      <img src={iconLogo} alt=""/>
+    </a>
+    <nav className="header__nav">
+      <button className="header__nav-button" type="button" onClick={() => setIsMenuOpen(!isMenuOpen)}
+              aria-expanded={isMenuOpen}
+              aria-label={isMenuOpen ? "Close menu" : "Open menu"}>
+        <img src={isMenuOpen ? iconMenuClose : iconMenu} alt=""/>
+      </button>
+      <ul className={`header__nav-list ${isMenuOpen ? 'is-open' : ''}`}>
+        <li><a className="text-preset-5" href="#">Home</a></li>
+        <li><a className="text-preset-5" href="#">New</a></li>
+        <li><a className="text-preset-5" href="#">Popular</a></li>
+        <li><a className="text-preset-5" href="#">Trending</a></li>
+        <li><a className="text-preset-5" href="#">Categories</a></li>
+      </ul>
+    </nav>
+    <div className={`header__overlay ${isMenuOpen ? 'is-visible' : ''}`}
+         onClick={() => setIsMenuOpen(false)}></div>
+  </header>)
+}
+
+export default Header

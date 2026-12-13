@@ -1,0 +1,95 @@
+@use '../../styles/variables' as *;
+
+.header {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+
+  .header__nav {
+    .header__nav-button {
+      position: relative;
+      z-index: 4;
+      border: none;
+      background-color: transparent;
+      cursor: pointer;
+
+      @media (min-width: $breakpoint-desktop) {
+        display: none;
+      }
+    }
+
+    .header__nav-list {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      background-color: $white;
+      z-index: 3;
+      width: 68%;
+      transform: translateX(100%);
+      transition: transform 0.3s ease-in-out;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: $size-300;
+      padding-top: $size-1800;
+      padding-left: $size-300;
+      padding-right: $size-300;
+
+      @media (min-width: $breakpoint-tablet) {
+        width: 40%;
+        padding-left: $size-450;
+        padding-right: $size-450;
+      }
+
+      @media (min-width: $breakpoint-desktop) {
+        position: static;
+        transform: none;
+        flex-direction: row;
+        gap: $size-500;
+        background-color: transparent;
+        width: auto;
+        padding: 0;
+      }
+
+      a {
+        text-decoration: none;
+        color: $navy-950;
+        font-weight: 400;
+        transition: color 0.2s ease-in-out;
+
+        @media (min-width: $breakpoint-desktop) {
+          color: $navy-600;
+          font-size: $size-187;
+          line-height: $size-325;
+        }
+
+        &:hover, &:focus-visible {
+          color: $red-500;
+        }
+      }
+
+      &.is-open {
+        transform: translateX(0);
+      }
+    }
+  }
+
+  .header__overlay {
+    opacity: 0;
+    pointer-events: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 26, 0.5);
+    z-index: 2;
+    transition: opacity 0.3s ease-in-out;
+
+    &.is-visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+  }
+}
