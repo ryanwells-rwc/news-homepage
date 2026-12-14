@@ -26,12 +26,13 @@ const Header = () => {
 
   return (<header className="header">
     <a href="/" className="header__logo">
-      <img src={iconLogo} alt="Logo home link"/>
+      <img src={iconLogo} alt="W. News Homepage"/>
     </a>
-    <nav className="header__nav">
+    <nav className="header__nav" id="primary-navigation" aria-label="Primary navigation">
       <button className="header__nav-button" type="button" onClick={() => setIsMenuOpen(!isMenuOpen)}
               aria-expanded={isMenuOpen}
-              aria-label={isMenuOpen ? "Close menu" : "Open menu"}>
+              aria-label={isMenuOpen ? "Close menu" : "Open menu"}
+              aria-controls="primary-navigation">
         <img src={isMenuOpen ? iconMenuClose : iconMenu} alt=""/>
       </button>
       <ul className={`header__nav-list ${isMenuOpen ? 'is-open' : ''}`}>

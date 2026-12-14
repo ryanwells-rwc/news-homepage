@@ -9,8 +9,8 @@ const Trending = () => {
       <article className="trending__article">
         <img className="trending__img" src={imgRetroPCs} alt=""/>
         <div className="trending__text-container">
-          <h3 className="trending__rank text-preset-3">01</h3>
-          <h4 className="trending__title text-preset-5">Reviving Retro PCs</h4>
+          <span className="trending__rank text-preset-3">01</span>
+          <h3 className="trending__title text-preset-5">Reviving Retro PCs</h3>
           <p className="trending__text text-preset-6">
             What happens when old PCs are given modern upgrades?
           </p>
@@ -19,8 +19,8 @@ const Trending = () => {
       <article className="trending__article">
         <img className="trending__img" src={imgTopLaptops} alt=""/>
         <div className="trending__text-container">
-          <h3 className="trending__rank text-preset-3">02</h3>
-          <h4 className="trending__title text-preset-5">Top 10 Laptops of 2022</h4>
+          <span className="trending__rank text-preset-3">02</span>
+          <h3 className="trending__title text-preset-5">Top 10 Laptops of 2022</h3>
           <p className="trending__text text-preset-6">
             Our best picks for various needs and budgets.
           </p>
@@ -29,8 +29,8 @@ const Trending = () => {
       <article className="trending__article">
         <img className="trending__img" src={imgGamingGrowth} alt=""/>
         <div className="trending__text-container">
-          <h3 className="trending__rank text-preset-3">03</h3>
-          <h4 className="trending__title text-preset-5">The Growth of Gaming</h4>
+          <span className="trending__rank text-preset-3">03</span>
+          <h3 className="trending__title text-preset-5">The Growth of Gaming</h3>
           <p className="trending__text text-preset-6">
             How the pandemic has sparked fresh opportunities.
           </p>
