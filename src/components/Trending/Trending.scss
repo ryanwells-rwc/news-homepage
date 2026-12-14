@@ -2,5 +2,48 @@
 
 .trending {
   margin-top: $size-800;
+  margin-bottom: $size-1000;
+  display: flex;
+  flex-direction: column;
+  gap: $size-400;
 
+  @media (min-width: $breakpoint-desktop) {
+    max-width: calc(1112 / 16 * 1rem);
+    flex-direction: row;
+    gap: $size-400;
+  }
+
+  .trending__article {
+    display: flex;
+    align-items: center;
+    gap: $size-300;
+
+    @media (min-width: $breakpoint-desktop) {
+      flex: 1;
+    }
+
+    .trending__img {
+      width: calc(100 / 16 * 1rem);
+      object-fit: cover;
+    }
+
+    .trending__text-container {
+      display: flex;
+      flex-direction: column;
+      gap: $size-100;
+
+      @media (min-width: $breakpoint-desktop) {
+        width: calc(219 / 16 * 1rem);
+
+      }
+
+      .trending__rank {
+        color: $red-500;
+      }
+
+      .trending__title {
+        color: $navy-950;
+      }
+    }
+  }
 }
