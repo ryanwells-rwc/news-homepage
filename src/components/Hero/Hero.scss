@@ -7,9 +7,11 @@
 
   .hero__picture {
     width: 100%;
+    display: block;
 
     .hero__image {
       width: 100%;
+      display: block;
       margin-bottom: $size-300;
 
       @media (min-width: $breakpoint-tablet) {

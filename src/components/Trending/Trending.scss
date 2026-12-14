@@ -43,12 +43,6 @@
 
       .trending__title {
         color: $navy-950;
-        cursor: pointer;
-        transition: color 0.3s ease-in-out;
-
-        &:hover, &:focus-visible {
-          color: $red-500;
-        }
       }
     }
   }

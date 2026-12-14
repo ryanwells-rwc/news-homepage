@@ -7,7 +7,7 @@ const Hero = () => {
     <section className="hero">
       <picture className="hero__picture">
         <source media="(min-width: 768px)" srcSet={imgWebDesktop}/>
-        <img className="hero__image" src={imgWebMobile} alt="Hero image"/>
+        <img className="hero__image" src={imgWebMobile} alt=""/>
       </picture>
       <div className="hero__article-container">
         <h1 className="hero__title text-preset-2">The Bright Future of Web 3.0?</h1>

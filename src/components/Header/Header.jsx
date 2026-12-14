@@ -2,18 +2,19 @@ import './Header.scss'
 import iconLogo from '../../assets/icons/logo.svg'
 import iconMenu from '../../assets/icons/icon-menu.svg'
 import iconMenuClose from '../../assets/icons/icon-menu-close.svg'
-import {useEffect, useState} from "react";
+import {useEffect, useRef} from "react";
 
-const Header = () => {
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
-
-  const handleKeyDown = (event) => {
-    if (event.key === 'Escape') {
-      setIsMenuOpen(false);
-    }
-  }
+const Header = ({isMenuOpen, setIsMenuOpen}) => {
+  const menuButtonRef = useRef(null);
 
   useEffect(() => {
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        setIsMenuOpen(false);
+        menuButtonRef.current?.focus();
+      }
+    }
+
     if (!isMenuOpen)
       return;
 
@@ -29,7 +30,7 @@ const Header = () => {
       <img src={iconLogo} alt="W. News Homepage"/>
     </a>
     <nav className="header__nav" id="primary-navigation" aria-label="Primary navigation">
-      <button className="header__nav-button" type="button" onClick={() => setIsMenuOpen(!isMenuOpen)}
+      <button ref={menuButtonRef} className="header__nav-button" type="button" onClick={() => setIsMenuOpen(!isMenuOpen)}
               aria-expanded={isMenuOpen}
               aria-label={isMenuOpen ? "Close menu" : "Open menu"}
               aria-controls="primary-navigation">
