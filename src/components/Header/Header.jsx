@@ -2,14 +2,31 @@ import './Header.scss'
 import iconLogo from '../../assets/icons/logo.svg'
 import iconMenu from '../../assets/icons/icon-menu.svg'
 import iconMenuClose from '../../assets/icons/icon-menu-close.svg'
-import {useState} from "react";
+import {useEffect, useState} from "react";
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
+  const handleKeyDown = (event) => {
+    if (event.key === 'Escape') {
+      setIsMenuOpen(false);
+    }
+  }
+
+  useEffect(() => {
+    if (!isMenuOpen)
+      return;
+
+    window.addEventListener('keydown', handleKeyDown);
+
+    return (() => {
+      window.removeEventListener('keydown', handleKeyDown);
+    })
+  }, [isMenuOpen])
+
   return (<header className="header">
     <a href="/" className="header__logo">
-      <img src={iconLogo} alt=""/>
+      <img src={iconLogo} alt="Logo home link"/>
     </a>
     <nav className="header__nav">
       <button className="header__nav-button" type="button" onClick={() => setIsMenuOpen(!isMenuOpen)}

@@ -5,7 +5,7 @@ import imgGamingGrowth from '../../assets/img/image-gaming-growth.jpg'
 
 const Trending = () => {
   return (
-    <aside className="trending">
+    <section aria-label="Trending articles" className="trending">
       <article className="trending__article">
         <img className="trending__img" src={imgRetroPCs} alt=""/>
         <div className="trending__text-container">
@@ -36,7 +36,7 @@ const Trending = () => {
           </p>
         </div>
       </article>
-    </aside>
+    </section>
   )
 }
 
