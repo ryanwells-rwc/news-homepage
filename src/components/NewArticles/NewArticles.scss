@@ -1,0 +1,42 @@
+@use '../../styles/variables' as *;
+
+.new-articles {
+  @media (min-width: $breakpoint-desktop) {
+    flex: 1;
+    min-width: 350px;
+  }
+
+  background-color: $navy-950;
+  color: $gold-400;
+  padding: calc(21.5 / 16 * 1rem) calc(20.5 / 16 * 1rem);
+
+  .new-articles__title {
+    margin-bottom: $size-400;
+  }
+
+  .new-articles__article {
+    &:not(:first-of-type) {
+      padding-top: $size-400;
+    }
+
+    &:not(:last-child) {
+      border-bottom: 1px solid $navy-600;
+      padding-bottom: $size-400;
+    }
+
+    .new-articles__subtitle {
+      color: $white;
+      margin-bottom: $size-100;
+      transition: color 0.3s ease-in-out;
+
+      &:hover {
+        color: $gold-400;
+      }
+    }
+
+    .new-articles__text {
+      color: $grey-300;
+      margin-bottom: 0;
+    }
+  }
+}

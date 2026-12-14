@@ -1,0 +1,9 @@
+@use './styles/variables' as *;
+
+.hero-articles-container {
+  @media (min-width: $breakpoint-desktop) {
+    display: flex;
+    gap: $size-400;
+    max-width: calc(1112 / 16 * 1rem);
+  }
+}

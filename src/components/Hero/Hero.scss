@@ -1,6 +1,10 @@
 @use '../../styles/variables' as *;
 
 .hero {
+  @media (min-width: $breakpoint-desktop) {
+    flex: 3;
+  }
+
   .hero__picture {
     width: 100%;
 
@@ -16,13 +20,18 @@
       @media (min-width: $breakpoint-desktop) {
         height: auto;
         object-fit: unset;
+        max-width: calc(730 / 16 * 1rem);
       }
     }
   }
 
   .hero__article-container {
+    margin-bottom: $size-800;
+
     @media (min-width: $breakpoint-desktop) {
       display: flex;
+      gap: $size-400;
+      margin-bottom: 0;
     }
 
     .hero__title {
@@ -33,12 +42,18 @@
         font-size: $size-700;
         line-height: $size-700;
         flex: 1;
+        max-width: calc(350 / 16 * 1rem);
       }
     }
 
     .hero__teaser {
       @media (min-width: $breakpoint-desktop) {
         flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        align-items: flex-start;
+        max-width: calc(350 / 16 * 1rem);
       }
 
       .hero__teaser-text {
